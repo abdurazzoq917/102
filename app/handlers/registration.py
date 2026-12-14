@@ -92,7 +92,7 @@ async def handle_contact(
         "Endi murojaat yuborishingiz mumkin. Bo'limni tanlang:",
         reply_markup=main_menu_keyboard(),
     )
-    if is_admin(tg_user.id):
+    if is_admin(tg_user.id, tg_user.username):
         await message.answer("🛠 Admin panel: /admin")
 
 

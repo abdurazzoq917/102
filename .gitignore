@@ -20,6 +20,7 @@ htmlcov/
 .ruff_cache/
 
 # Loglar va backup
+*.db
 *.log
 logs/
 backups/

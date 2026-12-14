@@ -7,11 +7,15 @@ from html import escape
 from app.config import get_settings
 
 
-def is_admin(telegram_id: int | None) -> bool:
-    """Faqat ADMIN_IDS ro'yxatidagi foydalanuvchilar admin hisoblanadi."""
-    if telegram_id is None:
-        return False
-    return telegram_id in set(get_settings().admin_id_list)
+def is_admin(telegram_id: int | None, username: str | None = None) -> bool:
+    """Admin huquqini ID yoki username bo'yicha tekshiradi."""
+    settings = get_settings()
+    if telegram_id is not None and telegram_id in set(settings.admin_id_list):
+        return True
+    if username:
+        normalized = username.lstrip("@").lower()
+        return normalized in set(settings.admin_username_list)
+    return False
 
 
 def html(text: str | None) -> str:

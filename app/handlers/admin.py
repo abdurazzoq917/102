@@ -49,7 +49,7 @@ async def _deny(callback: CallbackQuery) -> None:
 
 @router.message(Command("admin"))
 async def admin_panel(message: Message, state: FSMContext) -> None:
-    if not is_admin(message.from_user.id):
+    if not is_admin(message.from_user.id, message.from_user.username):
         await message.answer("⛔️ Sizda admin huquqi yo'q.")
         return
     await state.clear()
@@ -61,7 +61,7 @@ async def admin_panel(message: Message, state: FSMContext) -> None:
 
 @router.callback_query(F.data == "adm:menu")
 async def admin_menu(callback: CallbackQuery, state: FSMContext) -> None:
-    if not is_admin(callback.from_user.id):
+    if not is_admin(callback.from_user.id, callback.from_user.username):
         await _deny(callback)
         return
     await state.clear()
@@ -74,7 +74,7 @@ async def admin_menu(callback: CallbackQuery, state: FSMContext) -> None:
 
 @router.callback_query(F.data == "adm:stats")
 async def admin_stats(callback: CallbackQuery, session: AsyncSession) -> None:
-    if not is_admin(callback.from_user.id):
+    if not is_admin(callback.from_user.id, callback.from_user.username):
         await _deny(callback)
         return
     stats = await AdminService(session).statistics()
@@ -103,7 +103,7 @@ async def admin_stats(callback: CallbackQuery, session: AsyncSession) -> None:
     | F.data.startswith("adm:done:")
 )
 async def admin_feedback_list(callback: CallbackQuery, session: AsyncSession) -> None:
-    if not is_admin(callback.from_user.id):
+    if not is_admin(callback.from_user.id, callback.from_user.username):
         await _deny(callback)
         return
 
@@ -141,7 +141,7 @@ async def admin_feedback_list(callback: CallbackQuery, session: AsyncSession) ->
 
 @router.callback_query(F.data.startswith("adm:view:"))
 async def admin_view_feedback(callback: CallbackQuery, session: AsyncSession) -> None:
-    if not is_admin(callback.from_user.id):
+    if not is_admin(callback.from_user.id, callback.from_user.username):
         await _deny(callback)
         return
     try:
@@ -178,7 +178,7 @@ async def admin_view_feedback(callback: CallbackQuery, session: AsyncSession) ->
 
 @router.callback_query(F.data.startswith("adm:status:"))
 async def admin_change_status(callback: CallbackQuery, session: AsyncSession) -> None:
-    if not is_admin(callback.from_user.id):
+    if not is_admin(callback.from_user.id, callback.from_user.username):
         await _deny(callback)
         return
     try:
@@ -210,7 +210,7 @@ async def admin_change_status(callback: CallbackQuery, session: AsyncSession) ->
 
 @router.callback_query(F.data.startswith("adm:profile:"))
 async def admin_user_profile(callback: CallbackQuery, session: AsyncSession) -> None:
-    if not is_admin(callback.from_user.id):
+    if not is_admin(callback.from_user.id, callback.from_user.username):
         await _deny(callback)
         return
     try:
@@ -244,7 +244,7 @@ async def admin_user_profile(callback: CallbackQuery, session: AsyncSession) -> 
 
 @router.callback_query(F.data.startswith("adm:users:"))
 async def admin_users_list(callback: CallbackQuery, session: AsyncSession) -> None:
-    if not is_admin(callback.from_user.id):
+    if not is_admin(callback.from_user.id, callback.from_user.username):
         await _deny(callback)
         return
     try:
@@ -278,7 +278,7 @@ async def admin_users_list(callback: CallbackQuery, session: AsyncSession) -> No
 
 @router.callback_query(F.data == "adm:search")
 async def admin_search_start(callback: CallbackQuery, state: FSMContext) -> None:
-    if not is_admin(callback.from_user.id):
+    if not is_admin(callback.from_user.id, callback.from_user.username):
         await _deny(callback)
         return
     await state.set_state(AdminStates.waiting_search)
@@ -294,7 +294,7 @@ async def admin_search_start(callback: CallbackQuery, state: FSMContext) -> None
 
 @router.message(StateFilter(AdminStates.waiting_search), F.text)
 async def admin_search_execute(message: Message, state: FSMContext, session: AsyncSession) -> None:
-    if not is_admin(message.from_user.id):
+    if not is_admin(message.from_user.id, message.from_user.username):
         await state.clear()
         await message.answer("⛔️ Sizda admin huquqi yo'q.")
         return
@@ -320,7 +320,7 @@ async def admin_search_execute(message: Message, state: FSMContext, session: Asy
 
 @router.callback_query(F.data == "adm:export")
 async def admin_export(callback: CallbackQuery, session: AsyncSession) -> None:
-    if not is_admin(callback.from_user.id):
+    if not is_admin(callback.from_user.id, callback.from_user.username):
         await _deny(callback)
         return
 

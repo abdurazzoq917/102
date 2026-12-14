@@ -30,7 +30,7 @@ class RegistrationMiddleware(BaseMiddleware):
             return await handler(event, data)
 
         # Admin paneliga faqat adminlar kira oladi (ro'yxatdan o'tmasa ham)
-        if is_admin(tg_user.id) and self._is_admin_event(event):
+        if is_admin(tg_user.id, getattr(tg_user, "username", None)) and self._is_admin_event(event):
             return await handler(event, data)
 
         # Ro'yxatdan o'tish bosqichidagi harakatlarga ruxsat

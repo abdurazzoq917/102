@@ -23,6 +23,8 @@ class Settings(BaseSettings):
         default="postgresql+asyncpg://feedback_user:feedback_pass@localhost:5432/feedback_bot"
     )
     admin_ids: str = Field(default="")
+    # Hozircha username bo'yicha admin (xavfsizroq variant: ADMIN_IDS ga raqamli ID qo'shing)
+    admin_usernames: str = Field(default="abduumalikov_7")
     redis_url: str | None = Field(default=None)
     log_level: str = Field(default="INFO")
     policy_version: str = Field(default="1.0")
@@ -48,6 +50,16 @@ class Settings(BaseSettings):
                 result.append(int(raw))
             except ValueError:
                 continue
+        return result
+
+    @property
+    def admin_username_list(self) -> list[str]:
+        """ADMIN_USERNAMES ni normalized username ro'yxatiga aylantiradi."""
+        result: list[str] = []
+        for raw in (self.admin_usernames or "").split(","):
+            name = raw.strip().lstrip("@").lower()
+            if name:
+                result.append(name)
         return result
 
     @property

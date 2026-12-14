@@ -52,7 +52,7 @@ async def cmd_start(message: Message, state: FSMContext, session: AsyncSession) 
             "Bo'limni tanlang:",
             reply_markup=main_menu_keyboard(),
         )
-        if is_admin(message.from_user.id):
+        if is_admin(message.from_user.id, message.from_user.username):
             await message.answer("🛠 Admin panel: /admin")
         return
 

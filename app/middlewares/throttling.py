@@ -28,7 +28,7 @@ class ThrottlingMiddleware(BaseMiddleware):
         data: dict[str, Any],
     ) -> Any:
         tg_user = data.get("event_from_user")
-        if tg_user is not None and not is_admin(tg_user.id):
+        if tg_user is not None and not is_admin(tg_user.id, getattr(tg_user, "username", None)):
             if self._is_limited(tg_user.id):
                 if isinstance(event, Message):
                     await event.answer(_TOO_MANY)
