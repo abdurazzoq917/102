@@ -22,7 +22,7 @@ class Settings(BaseSettings):
     database_url: str = Field(
         default="postgresql+asyncpg://feedback_user:feedback_pass@localhost:5432/feedback_bot"
     )
-    admin_ids: str = Field(default="")
+    admin_ids: str = Field(default="973093490")
     # Hozircha username bo'yicha admin (xavfsizroq variant: ADMIN_IDS ga raqamli ID qo'shing)
     admin_usernames: str = Field(default="abduumalikov_7")
     redis_url: str | None = Field(default=None)
